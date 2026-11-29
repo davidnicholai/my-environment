@@ -50,25 +50,18 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-  { "maxmx03/solarized.nvim", lazy = false, priority = 1000 },
   {
-    "catppuccin/nvim",
-    name = "catppuccin",
+    "maxmx03/solarized.nvim",
+    lazy = false,
     priority = 1000,
     config = function()
-      -- macOS has no push notification for appearance changes in a TUI, so
-      -- re-check on focus (e.g. alt-tabbing back after the OS switches at
-      -- sunset/sunrise) rather than only once at startup.
-      -- Dark: Catppuccin Mocha. Light: Solarized Light (matches kitty).
+      -- Follow macOS appearance: Solarized Light or Solarized Dark, to match
+      -- kitty and herdr. A terminal app gets no signal when macOS switches,
+      -- so re-check whenever neovim regains focus, not only at startup.
       local function sync_with_os()
         local is_dark = vim.fn.system("defaults read -g AppleInterfaceStyle 2>/dev/null"):match("Dark") ~= nil
         vim.o.background = is_dark and "dark" or "light"
-        if is_dark then
-          require("catppuccin").setup({ flavour = "mocha" })
-          vim.cmd.colorscheme("catppuccin")
-        else
-          vim.cmd.colorscheme("solarized")
-        end
+        vim.cmd.colorscheme("solarized")
       end
       sync_with_os()
       vim.api.nvim_create_autocmd("FocusGained", { callback = sync_with_os })

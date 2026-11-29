@@ -1,10 +1,10 @@
 onboarding = false
 
 [theme]
-name = "tokyo-night"
-auto_switch = false
-dark_name = "tokyo-night"
-light_name = "tokyo-night-day"
+name = "solarized-light"
+auto_switch = true
+dark_name = "solarized"
+light_name = "solarized-light"
 
 [keys]
 prefix = "ctrl+q"
