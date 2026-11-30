@@ -11,6 +11,8 @@ prefix = "ctrl+q"
 split_vertical = 'prefix+\'
 next_workspace = "prefix+]"
 previous_workspace = "prefix+["
+switch_workspace = "prefix+1..9"
+switch_tab = "prefix+shift+1..9"
 
 [experimental]
 switch_ascii_input_source_in_prefix = false
