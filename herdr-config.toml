@@ -9,6 +9,8 @@ light_name = "solarized-light"
 [keys]
 prefix = "ctrl+q"
 split_vertical = 'prefix+\'
+next_workspace = "prefix+]"
+previous_workspace = "prefix+["
 
 [experimental]
 switch_ascii_input_source_in_prefix = false
